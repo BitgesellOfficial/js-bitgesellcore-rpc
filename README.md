@@ -430,7 +430,7 @@ Currently the test suite is tailored for Docker (including `docker-compose`) due
 To test using a local installation of `node.js` but with dependencies (e.g. `BGLd`) running inside Docker:
 
 ```sh
-npm run dependencies
+npm run services:up
 npm test
 ```
 
