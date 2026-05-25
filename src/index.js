@@ -46,7 +46,7 @@ class Client {
     allowDefaultWallet = false,
     headers = false,
     host = 'localhost',
-    logger = debugnyan('bitcoin-core'),
+    logger = debugnyan('bitgesell-core'),
     network = 'mainnet',
     password,
     port,
