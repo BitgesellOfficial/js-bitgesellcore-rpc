@@ -74,7 +74,7 @@ function obfuscateResponse(request, instance) {
   if (Array.isArray(request.body)) {
     const methodsById = _.mapKeys(requestBody, method => method.id);
 
-    request.body = _.map(request.body, request => obfuscateResponseBody(request, methodsById[request.id].method));
+    request.body = _.map(request.body, response => obfuscateResponseBody(response, _.get(methodsById[response.id], 'method')));
   } else {
     request.body = obfuscateResponseBody(request.body, requestBody.method);
   }
