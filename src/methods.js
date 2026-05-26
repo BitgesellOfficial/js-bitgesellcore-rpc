@@ -662,7 +662,7 @@ module.exports = {
   },
   scantxoutset: {
     category: 'blockchain',
-    version: '=>0.17.0'
+    version: '>=0.17.0'
   },
   sendFrom: {
     category: 'wallet',
