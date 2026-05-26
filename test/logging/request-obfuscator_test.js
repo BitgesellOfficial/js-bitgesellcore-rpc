@@ -211,6 +211,25 @@ describe('RequestObfuscator', () => {
       ]);
     });
 
+    it('should not throw if a batch response includes an unknown id', () => {
+      const request = {
+        body: JSON.stringify([
+          { id: '1485369469422-0', result: 'foobar' },
+          { id: '1485369469422-unknown', result: 'foobiz' }
+        ]),
+        type: 'response'
+      };
+
+      should(() => {
+        obfuscate(request, { body: '[{"id":"1485369469422-0","method":"dumpprivkey","params":["foobar"]}]' });
+      }).not.throw();
+
+      should(JSON.parse(request.body)).eql([
+        { id: '1485369469422-0', result: '******' },
+        { id: '1485369469422-unknown', result: 'foobiz' }
+      ]);
+    });
+
     it('should not throw an error with a non-JSON body', () => {
       const request = { body: 'Work queue depth exceeded', type: 'response' };
 
