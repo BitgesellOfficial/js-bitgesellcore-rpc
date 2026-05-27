@@ -220,5 +220,15 @@ describe('RequestObfuscator', () => {
 
       should(request.body).eql('Work queue depth exceeded');
     });
+
+    it('should not throw an error with a non-JSON request body', () => {
+      const request = { body: 'Work queue depth exceeded', type: 'request' };
+
+      should(() => {
+        obfuscate(request);
+      }).not.throw();
+
+      should(request.body).eql('Work queue depth exceeded');
+    });
   });
 });

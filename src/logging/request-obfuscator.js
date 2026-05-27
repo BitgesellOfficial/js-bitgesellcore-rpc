@@ -113,6 +113,10 @@ function obfuscateRequest(request) {
     return;
   }
 
+  if (!isJSON(request.body)) {
+    return;
+  }
+
   request.body = JSON.parse(request.body);
 
   if (Array.isArray(request.body)) {
