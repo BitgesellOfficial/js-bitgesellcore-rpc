@@ -128,12 +128,14 @@ class Client {
 
     if (isBatch) {
       multiwallet = _.some(input, command => {
-        return _.get(this.methods[command.method], 'features.multiwallet.supported', false) === true;
+        const method = _.toLower(command.method);
+
+        return _.get(this.methods[method], 'features.multiwallet.supported', false) === true;
       });
 
-      body = input.map((method, index) => this.requester.prepare({
-        method: method.method,
-        parameters: method.parameters,
+      body = input.map((command, index) => this.requester.prepare({
+        method: command.method,
+        parameters: command.parameters,
         suffix: index
       }));
     } else {
@@ -141,7 +143,7 @@ class Client {
         parameters = parameters[0];
       }
 
-      multiwallet = _.get(this.methods[input], 'features.multiwallet.supported', false) === true;
+      multiwallet = _.get(this.methods[_.toLower(input)], 'features.multiwallet.supported', false) === true;
       body = this.requester.prepare({ method: input, parameters });
     }
 
