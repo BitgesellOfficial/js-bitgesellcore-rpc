@@ -14,6 +14,14 @@ const _ = require('lodash');
 const { parse } = JSONBigInt({ storeAsString: true, strict: true }); // eslint-disable-line new-cap
 
 /**
+ * Check whether a response content type is JSON.
+ */
+
+function isJsonContentType(headers = {}) {
+  return _.get(headers, 'content-type', '').split(';')[0].trim().toLowerCase() === 'application/json';
+}
+
+/**
  * Get RPC response body result.
  */
 
@@ -53,7 +61,7 @@ module.exports = class Parser {
   rpc(response) {
     // The RPC api returns a `text/html; charset=ISO-8859-1` encoded response with an empty string as the body
     // when an error occurs.
-    if (typeof response.body === 'string' && response.headers['content-type'] !== 'application/json' && response.statusCode !== 200) {
+    if (typeof response.body === 'string' && !isJsonContentType(response.headers) && response.statusCode !== 200) {
       throw new RpcError(response.statusCode, response.statusMessage, { body: response.body });
     }
 
