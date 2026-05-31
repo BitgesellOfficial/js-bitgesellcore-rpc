@@ -54,4 +54,25 @@ describe('Client#command wallet routing', () => {
     should(result).deepEqual([0]);
     should(client.lastRequest.uri).equal('/wallet/wallet.dat');
   });
+
+  it('routes mixed-case batch commands through the selected wallet when any entry is wallet-scoped', async () => {
+    const client = createClient();
+
+    const result = await client.command([
+      { method: 'getBlockHash', parameters: [0] },
+      { method: 'getBalance', parameters: [] }
+    ]);
+
+    should(result).deepEqual([0]);
+    should(client.lastRequest.uri).equal('/wallet/wallet.dat');
+  });
+
+  it('does not route mixed-case non-wallet commands through the selected wallet', async () => {
+    const client = createClient();
+
+    const result = await client.command('getBlockHash', 0);
+
+    should(result).equal(0);
+    should(client.lastRequest.uri).equal('/');
+  });
 });
