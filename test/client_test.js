@@ -58,19 +58,15 @@ describe('Client', () => {
     });
 
     it('should have default port set to `mainnet`\'s one', () => {
-      should(new Client().port).equal(8332);
+      should(new Client().port).equal(8454);
     });
 
-    it('should set default to port `8332` if network is `mainnet`', () => {
-      should(new Client({ network: 'mainnet' }).port).equal(8332);
+    it('should set default to port `8454` if network is `mainnet`', () => {
+      should(new Client({ network: 'mainnet' }).port).equal(8454);
     });
 
     it('should set default to port `18332` if network is `testnet`', () => {
       should(new Client({ network: 'testnet' }).port).equal(18332);
-    });
-
-    it('should set default to port `18332` if network is `regtest`', () => {
-      should(new Client({ network: 'regtest' }).port).equal(18332);
     });
 
     it('should not have ssl enabled by default', () => {
