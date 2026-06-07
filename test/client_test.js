@@ -69,6 +69,10 @@ describe('Client', () => {
       should(new Client({ network: 'testnet' }).port).equal(18332);
     });
 
+    it('should reject `regtest` because it is not in the Bitgesell network map', () => {
+      should(() => new Client({ network: 'regtest' })).throw('Invalid network name "regtest"');
+    });
+
     it('should not have ssl enabled by default', () => {
       should(new Client().ssl.enabled).equal(false);
       should(new Client().ssl.strict).equal(false);
