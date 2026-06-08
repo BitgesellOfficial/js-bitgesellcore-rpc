@@ -27,7 +27,7 @@
     "cover": "nyc --reporter=html --reporter=text npm test",
     "dependencies": "docker-compose up -d BGLd BGLd-ssl BGLd-username-only",
     "lint": "eslint src test",
-    "test": "NODE_ENV=test mocha $npm_package_options_mocha",
+    "test": "node test/run-mocha.js",
     "testdocker": "docker-compose run --rm sut",
     "version": "npm run changelog --future-release=$npm_package_version && git add -A CHANGELOG.md"
   },
