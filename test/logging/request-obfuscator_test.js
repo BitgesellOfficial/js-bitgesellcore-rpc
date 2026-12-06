@@ -211,6 +211,34 @@ describe('RequestObfuscator', () => {
       ]);
     });
 
+    it('should fail closed for uncorrelated batch responses without leaking unknown results', () => {
+      const request = {
+        body: JSON.stringify([
+          { id: 'known-secret', result: 'known-private-fixture' },
+          { id: 'known-public', result: 'public-address-fixture' },
+          { id: 'unexpected', result: 'unmatched-private-fixture' },
+          { error: { code: -32600, message: 'unmatched-error-fixture' }, id: null },
+          { id: 'toString', result: 'prototype-collision-fixture' }
+        ]),
+        type: 'response'
+      };
+      const instance = {
+        body: JSON.stringify([
+          { id: 'known-secret', method: 'dumpprivkey', params: [] },
+          { id: 'known-public', method: 'getnewaddress', params: [] }
+        ])
+      };
+
+      should(() => obfuscate(request, instance)).not.throw();
+      should(JSON.parse(request.body)).eql([
+        { id: 'known-secret', result: '******' },
+        { id: 'known-public', result: 'public-address-fixture' },
+        { id: 'unexpected', result: '******' },
+        { id: null, result: '******' },
+        { id: 'toString', result: '******' }
+      ]);
+    });
+
     it('should not throw an error with a non-JSON body', () => {
       const request = { body: 'Work queue depth exceeded', type: 'response' };
 
