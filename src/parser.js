@@ -18,7 +18,9 @@ const { parse } = JSONBigInt({ storeAsString: true, strict: true }); // eslint-d
  */
 
 function getRpcResult(body, { headers = false, response } = {}) {
-  if (body.error !== null) {
+  // JSON-RPC 2.0 success responses may omit `error` altogether.
+  // Legacy Bitgesell Core responses explicitly set it to null.
+  if (body.error !== undefined && body.error !== null) {
     throw new RpcError(
       _.get(body, 'error.code', -32603),
       _.get(body, 'error.message', 'An error occurred while processing the RPC call to BGLd')
